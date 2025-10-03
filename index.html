@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEye - AI Certificate Automation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>EventEye</h1>
+                    <p>AI-Powered Certificate Automation</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>EventEye</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-section="overview" class="menu-item active">
+                    <span class="icon">📊</span> Dashboard
+                </a></li>
+                <li><a href="#" data-section="generate" class="menu-item">
+                    <span class="icon">📄</span> Generate Certificates
+                </a></li>
+                <li><a href="#" data-section="distribute" class="menu-item">
+                    <span class="icon">📧</span> Bulk Distribution
+                </a></li>
+                <li><a href="#" data-section="tracking" class="menu-item">
+                    <span class="icon">📈</span> Certificate Tracking
+                </a></li>
+                <li><a href="#" data-section="verification" class="menu-item">
+                    <span class="icon">🔍</span> QR Verification
+                </a></li>
+                <li><a href="#" data-section="settings" class="menu-item">
+                    <span class="icon">⚙️</span> Settings
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="pageSubtitle">Manage your certificate automation</p>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <span>Welcome, Event Manager</span>
+                        <div class="user-avatar">EM</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overviewSection" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-content">
+                            <h3>570</h3>
+                            <p>Total Certificates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3>553</h3>
+                            <p>Successfully Delivered</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-content">
+                            <h3>5</h3>
+                            <p>Bounced</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-section="generate">
+                            <div class="action-icon">📄</div>
+                            <div class="action-content">
+                                <h3>Create Certificate</h3>
+                                <p>Generate new certificates</p>
+                            </div>
+                        </button>
+                        <button class="action-btn" data-section="distribute">
+                            <div class="action-icon">📧</div>
+                            <div class="action-content">
+                                <h3>Bulk Send</h3>
+                                <p>Distribute certificates</p>
+                            </div>
+                        </button>
+                        <button class="action-btn" data-section="verification">
+                            <div class="action-icon">🔍</div>
+                            <div class="action-content">
+                                <h3>Verify Certificate</h3>
+                                <p>QR code verification</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon delivered">✅</div>
+                            <div class="activity-content">
+                                <p><strong>Certificate sent</strong> to John Smith</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon in-progress">⏳</div>
+                            <div class="activity-content">
+                                <p><strong>Bulk send initiated</strong> for 25 certificates</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon ready">📄</div>
+                            <div class="activity-content">
+                                <p><strong>Certificate generated</strong> for Sarah Johnson</p>
+                                <span class="activity-time">6 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generate Certificates Section -->
+            <section id="generateSection" class="content-section">
+                <div class="generation-container">
+                    <div class="generation-form">
+                        <div class="form-steps">
+                            <div class="step active" data-step="1">
+                                <span class="step-number">1</span>
+                                <span class="step-title">Event Info</span>
+                            </div>
+                            <div class="step" data-step="2">
+                                <span class="step-number">2</span>
+                                <span class="step-title">Participants</span>
+                            </div>
+                            <div class="step" data-step="3">
+                                <span class="step-number">3</span>
+                                <span class="step-title">Template</span>
+                            </div>
+                            <div class="step" data-step="4">
+                                <span class="step-number">4</span>
+                                <span class="step-title">Preview</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Event Information -->
+                        <div id="step1" class="form-step active">
+                            <h3>Event Information</h3>
+                            <div class="form-group">
+                                <label for="eventName">Event Name</label>
+                                <input type="text" id="eventName" class="form-control" placeholder="Enter event name">
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDate">Event Date</label>
+                                <input type="date" id="eventDate" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="organizer">Organizer</label>
+                                <input type="text" id="organizer" class="form-control" placeholder="Organization name">
+                            </div>
+                            <button class="btn btn--primary next-step">Next Step</button>
+                        </div>
+
+                        <!-- Step 2: Participant Details -->
+                        <div id="step2" class="form-step">
+                            <h3>Participant Details</h3>
+                            <div class="participant-options">
+                                <div class="option-card active" data-option="manual">
+                                    <h4>Manual Entry</h4>
+                                    <p>Add participants one by one</p>
+                                </div>
+                                <div class="option-card" data-option="upload">
+                                    <h4>Upload CSV</h4>
+                                    <p>Bulk upload from file</p>
+                                </div>
+                            </div>
+
+                            <div id="manualEntry" class="participant-entry active">
+                                <div class="form-group">
+                                    <label for="participantName">Participant Name</label>
+                                    <input type="text" id="participantName" class="form-control" placeholder="Enter participant name">
+                                    <div class="ai-suggestions"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="participantEmail">Email</label>
+                                    <input type="email" id="participantEmail" class="form-control" placeholder="Enter email address">
+                                </div>
+                                <div class="form-group">
+                                    <label for="participantPhone">Phone (Optional)</label>
+                                    <input type="tel" id="participantPhone" class="form-control" placeholder="Enter phone number">
+                                </div>
+                                <button type="button" id="addParticipant" class="btn btn--secondary">Add Participant</button>
+                            </div>
+
+                            <div id="uploadEntry" class="participant-entry">
+                                <div class="upload-zone">
+                                    <div class="upload-content">
+                                        <div class="upload-icon">📁</div>
+                                        <h4>Drop CSV file here or click to upload</h4>
+                                        <p>Supported format: name, email, phone</p>
+                                        <input type="file" id="csvFile" accept=".csv" class="file-input">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="participants-list">
+                                <h4>Added Participants</h4>
+                                <div id="participantsList" class="list-container"></div>
+                            </div>
+
+                            <div class="step-buttons">
+                                <button class="btn btn--outline prev-step">Previous</button>
+                                <button class="btn btn--primary next-step">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Template Selection -->
+                        <div id="step3" class="form-step">
+                            <h3>Certificate Template</h3>
+                            <div class="template-grid">
+                                <div class="template-card active" data-template="1">
+                                    <div class="template-preview professional-blue">
+                                        <h4>Certificate of Completion</h4>
+                                        <p>Sample Design</p>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Professional Blue</h4>
+                                        <p>Clean, professional design</p>
+                                    </div>
+                                </div>
+                                <div class="template-card" data-template="2">
+                                    <div class="template-preview modern-gradient">
+                                        <h4>Certificate of Completion</h4>
+                                        <p>Sample Design</p>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Modern Gradient</h4>
+                                        <p>Contemporary colorful design</p>
+                                    </div>
+                                </div>
+                                <div class="template-card" data-template="3">
+                                    <div class="template-preview classic-gold">
+                                        <h4>Certificate of Completion</h4>
+                                        <p>Sample Design</p>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Classic Gold</h4>
+                                        <p>Traditional certificate style</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-buttons">
+                                <button class="btn btn--outline prev-step">Previous</button>
+                                <button class="btn btn--primary next-step">Next Step</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Preview and Generate -->
+                        <div id="step4" class="form-step">
+                            <h3>Preview & Generate</h3>
+                            <div class="certificate-preview">
+                                <canvas id="certificateCanvas" width="800" height="600"></canvas>
+                            </div>
+                            <div class="generate-options">
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="includeQR" checked> Include QR Code
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="autoSend"> Send automatically after generation
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="step-buttons">
+                                <button class="btn btn--outline prev-step">Previous</button>
+                                <button class="btn btn--primary" id="generateCertificates">Generate Certificates</button>
+                                <button class="btn btn--secondary" id="printCertificate">Print Preview</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bulk Distribution Section -->
+            <section id="distributeSection" class="content-section">
+                <div class="distribution-container">
+                    <div class="distribution-options">
+                        <h2>Bulk Distribution</h2>
+                        <div class="distribution-tabs">
+                            <button class="tab-btn active" data-tab="email">📧 Email</button>
+                            <button class="tab-btn" data-tab="whatsapp">📱 WhatsApp</button>
+                        </div>
+
+                        <div id="emailTab" class="tab-content active">
+                            <div class="form-group">
+                                <label for="emailSubject">Email Subject</label>
+                                <input type="text" id="emailSubject" class="form-control" value="Your Certificate from {EventName}">
+                            </div>
+                            <div class="form-group">
+                                <label for="emailTemplate">Email Template</label>
+                                <textarea id="emailTemplate" class="form-control" rows="6">Dear {ParticipantName},
+
+Congratulations! Please find attached your certificate for {EventName}.
+
+Thank you for participating!
+
+Best regards,
+{Organizer}</textarea>
+                            </div>
+                            <button class="btn btn--primary" id="startBulkEmail">Start Bulk Email</button>
+                        </div>
+
+                        <div id="whatsappTab" class="tab-content">
+                            <div class="form-group">
+                                <label for="whatsappMessage">WhatsApp Message</label>
+                                <textarea id="whatsappMessage" class="form-control" rows="4">Hi {ParticipantName}! 🎉
+
+Your certificate for {EventName} is ready! Click the link below to download:
+{CertificateLink}
+
+Congratulations! 👏</textarea>
+                            </div>
+                            <button class="btn btn--primary" id="startBulkWhatsApp">Start WhatsApp Distribution</button>
+                        </div>
+                    </div>
+
+                    <div class="distribution-progress">
+                        <h3>Distribution Progress</h3>
+                        <div id="progressContainer" class="progress-container hidden">
+                            <div class="progress-bar">
+                                <div id="progressFill" class="progress-fill"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span id="progressText">0 of 0 sent</span>
+                                <span id="progressPercentage">0%</span>
+                            </div>
+                        </div>
+                        <div id="distributionResults" class="results-container hidden">
+                            <div class="result-stats">
+                                <div class="result-item">
+                                    <span class="result-label">Sent:</span>
+                                    <span id="sentCount" class="result-value">0</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="result-label">Failed:</span>
+                                    <span id="failedCount" class="result-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificate Tracking Section -->
+            <section id="trackingSection" class="content-section">
+                <div class="tracking-container">
+                    <div class="tracking-header">
+                        <h2>Certificate Tracking</h2>
+                        <div class="tracking-filters">
+                            <select id="statusFilter" class="form-control">
+                                <option value="">All Status</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="pending">Pending</option>
+                                <option value="bounced">Bounced</option>
+                            </select>
+                            <input type="text" id="searchParticipant" class="form-control" placeholder="Search participant...">
+                        </div>
+                    </div>
+
+                    <div class="tracking-table">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Event</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Delivered At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trackingTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QR Verification Section -->
+            <section id="verificationSection" class="content-section">
+                <div class="verification-container">
+                    <h2>QR Code Verification</h2>
+                    <div class="verification-input">
+                        <div class="form-group">
+                            <label for="qrCode">Enter QR Code or Certificate ID</label>
+                            <input type="text" id="qrCode" class="form-control" placeholder="Enter QR code (e.g., QR001)">
+                            <button class="btn btn--primary" id="verifyBtn">Verify Certificate</button>
+                        </div>
+                    </div>
+
+                    <div id="verificationResult" class="verification-result hidden">
+                        <div class="verification-card">
+                            <div class="verification-status">
+                                <div class="status-icon">✅</div>
+                                <h3>Certificate Verified</h3>
+                            </div>
+                            <div class="certificate-details">
+                                <div class="detail-item">
+                                    <span class="label">Participant:</span>
+                                    <span id="verifiedName" class="value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Event:</span>
+                                    <span id="verifiedEvent" class="value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Date:</span>
+                                    <span id="verifiedDate" class="value">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span id="verifiedStatus" class="status status--success">Authentic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qr-samples">
+                        <h3>Sample QR Codes for Testing</h3>
+                        <div class="sample-codes">
+                            <div class="sample-code">QR001 - John Smith</div>
+                            <div class="sample-code">QR002 - Sarah Johnson</div>
+                            <div class="sample-code">QR003 - Mike Chen</div>
+                            <div class="sample-code">QR004 - Emily Davis</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="content-section">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Email Configuration</h3>
+                            <div class="form-group">
+                                <label for="smtpServer">SMTP Server</label>
+                                <input type="text" id="smtpServer" class="form-control" value="smtp.eventeye.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="emailFrom">From Email</label>
+                                <input type="email" id="emailFrom" class="form-control" value="certificates@eventeye.com">
+                            </div>
+                            <button class="btn btn--primary">Save Email Settings</button>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>Certificate Preferences</h3>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Include QR codes by default
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked> Enable AI spell checking
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox"> Auto-send after generation
+                                </label>
+                            </div>
+                            <button class="btn btn--primary">Save Preferences</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
